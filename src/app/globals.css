@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "SF Pro Display", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Brand Magnetic Field: Forest Green (#0E3B2E) base */
+  --color-primary: oklch(25% 0.05 165);
+  --color-primary-foreground: oklch(98% 0.01 165);
+
+  --color-secondary: oklch(45% 0.04 150);
+  /* Deep Sage */
+  --color-secondary-foreground: oklch(98% 0.01 150);
+
+  --color-accent: oklch(75% 0.25 170);
+  /* AI Glow / Bio Emerald */
+  --color-accent-foreground: oklch(10% 0.05 170);
+
+  --color-background: oklch(99% 0.01 165);
+  /* Pure White-ish Nature */
+  --color-foreground: oklch(15% 0.02 165);
+
+  --color-card: oklch(98% 0.01 165);
+  --color-card-foreground: oklch(15% 0.02 165);
+
+  --color-border: oklch(90% 0.02 165);
+  --color-input: oklch(90% 0.02 165);
+  --color-ring: oklch(75% 0.25 170);
+
+  /* Semantic Tokens (FSPC §28) */
+  --color-success: oklch(62% 0.15 150);
+  /* Warm Jade */
+  --color-warning: oklch(75% 0.14 80);
+  /* Warm Amber */
+  --color-error: oklch(52% 0.16 25);
+  /* Desaturated Brick */
+
+  /* Spacing & Radius (DDFM §1/§15) */
+  --radius-lg: 1rem;
+  --radius-md: 0.75rem;
+  --radius-sm: 0.5rem;
+}
+
+@layer base {
+  :root {
+
+    --accent: 75% 0.25 170;
+    /* AI Glow / Bio Emerald */
+    --accent-foreground: 10% 0.05 170;
+
+    --background: 99% 0.01 165;
+    /* Pure White-ish Nature */
+    --foreground: 15% 0.02 165;
+
+    --card: 98% 0.01 165;
+    --card-foreground: 15% 0.02 165;
+
+    --border: 90% 0.02 165;
+    --input: 90% 0.02 165;
+    --ring: 75% 0.25 170;
+
+    /* Semantic Tokens (FSPC §28) */
+    --success: 62% 0.15 150;
+    /* Warm Jade */
+    --warning: 75% 0.14 80;
+    /* Warm Amber */
+    --error: 52% 0.16 25;
+    /* Desaturated Brick */
+
+    /* Spacing & Radius (DDFM §1/§15) */
+    --radius-lg: 1rem;
+    --radius-md: 0.75rem;
+    --radius-sm: 0.5rem;
+
+    /* Animation Timing (DDFM §5) */
+    --ease-breathing: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 10% 0.02 165;
+    /* Dark Mode Depth */
+    --foreground: 95% 0.01 165;
+
+    --primary: 85% 0.08 165;
+    --primary-foreground: 10% 0.02 165;
+
+    --card: 12% 0.02 165;
+    --card-foreground: 95% 0.01 165;
+
+    --border: 20% 0.02 165;
+    --input: 20% 0.02 165;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-accent/30;
+    font-feature-settings: "cv02", "cv03", "cv04", "tnum";
+  }
+
+  /* Cinematic Typography (DDFM §24) */
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-sans font-bold tracking-tight text-balance;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+  }
+
+  p {
+    @apply leading-relaxed;
+    letter-spacing: 0.01em;
+  }
+}
+
+@layer components {
+
+  /* Premium Glassmorphism (DDFM §7) */
+  .glass {
+    @apply bg-background/60 backdrop-blur-xl border border-white/10;
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.1),
+      0 10px 30px -10px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Material Realism Shader (DDFM §15) */
+  .grain {
+    position: relative;
+  }
+
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.04;
+    pointer-events: none;
+    z-index: 50;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3%3Cfilter id='noiseFilter'%3%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3%3C/filter%3%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3%3C/svg%3");
+  }
+
+  /* Mesh Gradient (DDFM §22) */
+  .mesh-gradient {
+    background-color: var(--color-background);
+    background-image:
+      radial-gradient(at 0% 0%, oklch(25% 0.05 165 / 0.15) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, oklch(75% 0.25 170 / 0.1) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, oklch(45% 0.04 150 / 0.05) 0px, transparent 50%),
+      radial-gradient(at 0% 100%, oklch(25% 0.05 165 / 0.1) 0px, transparent 50%);
+  }
+
+  /* Fluid Typography (DDFM §24) */
+  .text-display-fluid {
+    font-size: clamp(3rem, 10vw, 8rem);
+    line-height: 1.1;
+    letter-spacing: -0.05em;
+  }
+
+  /* Bento Grid Utility (DDFM §23) */
+  .bento-grid {
+    @apply grid gap-4 grid-cols-1 md:grid-cols-3 lg:grid-cols-4;
+  }
+}
