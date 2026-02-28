@@ -1,4 +1,5 @@
 name: Deploy Next.js to GitHub Pages
+
 on:
   push:
     branches: ["master"]
@@ -18,16 +19,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: 'npm'
-      - run: npm ci
-      - run: npm run build        # 会生成 out 目录
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Build
+        run: npm run build
+
+      - name: Verify output
+        run: ls out
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
         with:
-          path: out               # Next.js 静态导出到 out 目录
+          path: out
 
   deploy:
     needs: build
@@ -39,5 +52,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - id: deployment
+      - name: Deploy to GitHub Pages
+        id: deployment
         uses: actions/deploy-pages@v4
